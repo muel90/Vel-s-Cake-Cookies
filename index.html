@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko Kue - Vel's Cake & Cookies</title>
+  <meta name="description" content="Profil toko kue SweetBites - custom cakes, pastries, dan kue ulang tahun" />
+  <style>
+    :root{
+      --bg:#fff7f2;
+      --card:#ffffff;
+      --accent:#ff6b81;
+      --accent-2:#ffb86b;
+      --muted:#6b6b77;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(15,15,20,0.08);
+      --radius:20px;
+      --soft-pink:#ffd1e3;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#fff 0%,var(--bg) 100%);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,94%);margin:0 auto}
+
+    header{
+      position:sticky;top:14px;z-index:60;backdrop-filter: blur(6px);
+      display:flex;align-items:center;justify-content:space-between;padding:12px 0;
+      font-size:22px; /
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:58px;
+      height:58px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:24px; /* dinaikkan 2 tingkat dari default 22px */
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:14px;
+      display:block;
+      position:absolute;
+      top:0; left:0;
+      z-index:2;
+    }
+    .logo .logo-initial {
+      z-index:1;
+      position:relative;
+      width:100%;
+      text-align:center;
+    }
+    nav{display:flex;gap:18px;align-items:center;font-size:20px;} /* dinaikkan 2 tingkat dari default 16px */
+    .nav-btn{padding:8px 14px;border-radius:12px;font-weight:600;background:transparent;border:none;cursor:pointer;font-size:20px;transition: background 0.2s, color 0.2s;} /* dinaikkan 2 tingkat */
+    .nav-btn.primary{background:var(--accent);color:#fff}
+
+    /* Hover pink soft untuk btn Pesan di produk unggulan */
+    .product .nav-btn {
+      transition: background 0.2s, color 0.2s;
+    }
+    .product .nav-btn:hover {
+      background: var(--soft-pink);
+      color: #ff3b7a;
+    }
+
+    /* Hover pink untuk nav-btn di header saat di beranda */
+    body.home header nav .nav-btn:hover:not(.primary) {
+      background: var(--soft-pink);
+      color: #ff3b7a;
+    }
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:44px 0}
+    .hero-left{padding-right:8px}
+    .kicker{display:inline-block;padding:6px 12px;background:linear-gradient(90deg,rgba(255,107,129,0.12),rgba(255,184,107,0.12));border-radius:999px;color:var(--accent);font-weight:700;margin-bottom:14px}
+    h1{font-size:38px;margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px}
+    .cta{padding:12px 18px;border-radius:12px;cursor:pointer;border:none;font-weight:700}
+    .cta.primary{background:var(--accent);color:#fff}
+    .cta.ghost{background:transparent;border:1px solid rgba(20,20,30,0.06)}
+
+    /* HERO CARD SLIDER */
+    .hero-card{background:linear-gradient(180deg,#fff, var(--glass));padding:18px;border-radius:20px;box-shadow:var(--shadow);position:relative;overflow:visible}
+    .special-slider-stage{display:flex;align-items:center;justify-content:center;height:340px;position:relative;}
+    .special-slider-img{
+      width:220px;
+      height:220px;
+      border-radius:20px;
+      object-fit:cover;
+      box-shadow:0 20px 30px rgba(255,107,129,0.12),inset 0 -8px 20px rgba(0,0,0,0.04);
+      background:linear-gradient(180deg,#fff4f6,#ffdbe2);
+      transition:opacity .4s;
+      position:relative;
+      z-index:1;
+    }
+    .special-slider-dots{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:12px;
+    }
+    .special-slider-dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:#ddd;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .special-slider-dot.active{
+      background:var(--accent);
+    }
+    .special-slider-info{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:8px;
+    }
+    .special-slider-title{
+      font-weight:700;
+    }
+    .special-slider-price{
+      font-weight:800;
+      color:var(--accent);
+    }
+    .special-slider-arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(255,255,255,0.8);
+      border:none;
+      border-radius:50%;
+      width:36px;
+      height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      color:var(--accent);
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+      cursor:pointer;
+      z-index:2;
+      transition:background .2s;
+    }
+    .special-slider-arrow:hover{
+      background:var(--accent-2);
+      color:#fff;
+    }
+    .special-slider-arrow.left{left:0;}
+    .special-slider-arrow.right{right:0;}
+
+    /* ---------- Cards / Produk ---------- */
+    .section{padding:48px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{background:var(--card);padding:14px;border-radius:16px;box-shadow:var(--shadow);transition:transform .36s ease,box-shadow .36s ease}
+    .product:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(15,15,20,0.12)}
+    .product img{height:180px;object-fit:cover;border-radius:12px}
+    .product h4{margin:10px 0 6px}
+    .price{font-weight:700;color:var(--accent)}
+
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    .testi-wrap{position:relative}
+    .testi{background:linear-gradient(180deg,#fff, #fffaf6);padding:22px;border-radius:16px;min-height:120px}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .dot{width:10px;height:10px;border-radius:999px;background:#ddd}
+    .dot.active{background:var(--accent)}
+
+    form{display:grid;gap:8px}
+    input,textarea{padding:12px;border-radius:12px;border:1px solid rgba(15,15,20,0.06)}
+    button.send{padding:12px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:700}
+    footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Tambahan: Lebarin map di kontak */
+    .map-embed-wider {
+      width: 100vw;
+      max-width: 900px;
+      margin-right: calc((100% - 900px)/2);
+      margin-left: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-top: 16px;
+    }
+    /* Map pendek khusus kontak - DIEDIT: diperbesar dan diberi animasi hover */
+    .map-embed-short {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+      margin-top: 0;
+      transition: transform 0.35s cubic-bezier(.4,1.6,.4,1), box-shadow 0.35s cubic-bezier(.4,1.6,.4,1);
+      /* Diperbesar sedikit */
+      height: 260px;
+      /* Untuk iframe di dalamnya */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-embed-short iframe {
+      width: 100%;
+      height: 260px;
+      transition: filter 0.3s;
+      border-radius: 16px;
+    }
+    .map-embed-short:hover, .map-embed-short:focus-within {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 8px 32px rgba(255,107,129,0.18), 0 2px 16px rgba(0,0,0,0.13);
+      z-index: 2;
+    }
+    .map-embed-short:hover iframe, .map-embed-short:focus-within iframe {
+      filter: brightness(1.05) saturate(1.1) drop-shadow(0 2px 12px #ffb86b33);
+    }
+    @media (max-width: 980px) {
+      .map-embed-wider {
+        max-width: 100vw;
+        margin-right: 0;
+        margin-left: 0;
+      }
+      .map-embed-short {
+        max-width: 100vw;
+      }
+    }
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:20px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      header{font-size:18px;}
+      nav{font-size:18px;}
+      .nav-btn{font-size:18px;}
+      .logo{font-size:20px;}
+      .map-embed-short, .map-embed-short iframe {height: 200px;}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:28px}
+      .logo{width:48px;height:48px;font-size:16px}
+      header{font-size:16px;}
+      nav{font-size:16px;}
+      .nav-btn{font-size:16px;}
+      .map-embed-wider {max-width:100vw;}
+      .map-embed-short {max-width:100vw; height: 140px;}
+      .map-embed-short iframe {height: 140px;}
+    }
+  </style>
+</head>
+<body class="home">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img id="logo-img" src="assets/images/vel.jpg" alt="Logo Toko" style="display:block;" />
+        </div>
+        <div>
+          <div style="font-weight:800; font-size:24px;">Vel's Cake & Cookies</div>
+          <div style="font-size:14px;color:var(--muted)">Toko kue custom & pastry</div>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn">Beranda</button>
+        <button class="nav-btn" id="produkNavBtn">Produk</button>
+        <button class="nav-btn" id="tentangNavBtn">Tentang</button>
+        <a href="https://wa.me/6285156582055" target="_blank" rel="noopener">
+          <button class="nav-btn primary">Pesan Sekarang</button>
+        </a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="kicker">Fresh & Handmade</div>
+        <h1>Rasakan manisnya momen spesial bersama Vel's Cake & Cookies</h1>
+        <p class="lead">Kue custom untuk ulang tahun, pernikahan, dan acara spesial. Dibuat dari bahan premium, tanpa pengawet.</p>
+        <div class="cta-row">
+          <a href="https://wa.me/628515658205" target="_blank" rel="noopener">
+            <button class="cta primary">Pesan Sekarang</button>
+          </a>
+          <a href="pages2.html">
+            <button class="cta ghost">Lihat Katalog</button>
+          </a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center">
+            <strong style="font-size:18px;">Jam Operasional</strong>
+            <div style="color:var(--muted);font-size:14px">Senin - Sabtu, 08:00 - 21:00</div>
+          </div>
+          <div style="background:linear-gradient(90deg,rgba(255,107,129,0.06),rgba(255,184,107,0.06));padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center">
+            <strong style="font-size:18px;">Lokasi</strong>
+            <div style="color:var(--muted);font-size:14px">Jalan Villa Tomang Baru Blok E3 No. 9, RT.4/RW.13, Gelam Jaya, Pasar kemis, Tangerang</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO CARD SLIDER -->
+      <div class="hero-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="font-weight:700;font-size:20px;">Special Today</div>
+          <div style="font-size:15px;color:var(--muted)">Diskon 10% untuk pre-order</div>
+        </div>
+        <div class="special-slider-stage">
+          <button class="special-slider-arrow left" id="specialPrev" aria-label="Sebelumnya">&#8592;</button>
+          <img id="specialSliderImg" class="special-slider-img" src="assets/images/cake1.jpg" alt="Special Today" />
+          <button class="special-slider-arrow right" id="specialNext" aria-label="Selanjutnya">&#8594;</button>
+        </div>
+        <div class="special-slider-info">
+          <div class="special-slider-title" id="specialSliderTitle" style="font-size:18px;">Kue Coklat Lapis</div>
+          <div class="special-slider-price" id="specialSliderPrice" style="font-size:18px;">Rp 120.000</div>
+        </div>
+        <div class="special-slider-dots" id="specialSliderDots"></div>
+       
+      </div>
+    </section>
+
+    <!-- Produk -->
+    <section class="section" id="produk">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:18px">
+        <h2 style="margin:0;font-size:26px;">Produk Unggulan</h2>
+        <a href="pages2.html" style="font-weight:700;color:var(--accent);font-size:18px;">Lihat Semua</a>
+      </div>
+
+      <div class="grid" id="produkGrid">
+        <article class="product reveal">
+          <img src="assets/images/cake4.jpg" alt="Kue Coklat"/>
+          <h4 style="font-size:20px;">Kue Coklat Lapis</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price" style="font-size:18px;">Rp 120.000</div>
+            <a href="https://wa.me/6285156582055?text=Hai%20saya%20ingin%20pesan%20Kue%20Coklat%20Lapis" target="_blank" rel="noopener">
+              <button class="nav-btn">Pesan</button>
+            </a>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <img src="assets/images/cake5.jpg" alt="Kue Keju"/>
+          <h4 style="font-size:20px;">Cheesecake Classic</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price" style="font-size:18px;">Rp 140.000</div>
+            <a href="https://wa.me/6285156582055?text=Hai%20saya%20ingin%20pesan%20Cheesecake%20Classic" target="_blank" rel="noopener">
+              <button class="nav-btn">Pesan</button>
+            </a>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <img src="assets/images/cake10.jpg" alt="Kue Buah"/>
+          <h4 style="font-size:20px;">Fruit Tart</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="price" style="font-size:18px;">Rp 95.000</div>
+            <a href="https://wa.me/6285156582055?text=Hai%20saya%20ingin%20pesan%20Fruit%20Tart" target="_blank" rel="noopener">
+              <button class="nav-btn">Pesan</button>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section class="section" id="tentang">
+      <h2 style="font-size:26px;">Tentang Vel's Cake & Cookies</h2>
+      <div class="testi-wrap">
+        <div class="testi" id="testiText" style="font-size:18px;">
+            Vel's Cake & Cookies adalah toko kue rumahan yang berlokasi di Pasar kemis, Tangerang. Kami berdedikasi untuk menghadirkan kue-kue premium, custom cake, dan pastry yang dibuat dengan bahan-bahan berkualitas tanpa pengawet. Setiap kue dibuat secara handmade dan fresh setiap hari untuk memastikan rasa dan kualitas terbaik bagi pelanggan kami. Kami melayani pesanan untuk ulang tahun, pernikahan, acara kantor, hampers, dan berbagai kebutuhan spesial Anda. Kepuasan pelanggan adalah prioritas utama kami.
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak & Pesan (Dibagi Dua Bagian: Kiri = Map Pendek, Kanan = Info Toko) -->
+    <section class="section" id="kontak">
+      <h2 style="font-size:26px;">Kontak & Pesan</h2>
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start">
+        <!-- Kiri: Map pendek -->
+        <aside style="background:var(--card);padding:16px;border-radius:14px;box-shadow:var(--shadow)">
+          <h4 style="font-size:20px;">Lokasi Toko</h4>
+          <div class="map-embed-short" tabindex="0">
+            <iframe
+              src="https://www.google.com/maps?q=Jalan+Villa+Tomang+Baru+Blok+E3+No.+9,+Gelam+Jaya,+Pasar+kemis,+Tangerang&output=embed"
+              width="100%"
+              height="260"
+              style="border:0;display:block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Lokasi Vel's Cake & Cookies"></iframe>
+          </div>
+        </aside>
+        <!-- Kanan: Info Toko -->
+        <div>
+          <p style="color:var(--muted);font-size:18px;">
+            <strong>Info Toko</strong><br>
+            Jalan Villa Tomang Baru Blok E3 No. 9, RT.4/RW.13, Gelam Jaya, Pasar kemis, Tangerang<br/>
+            Telp: 0812-3456-7890<br/>
+            Instagram: @velscakeandcookies
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> SweetBites • Dibuat dengan ❤️
+    </footer>
+
+  </div>
+
+  <script>
+    // small helper: reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('show')}
+      })
+    },{threshold:0.12})
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+
+    // HERO SPECIAL TODAY SLIDER
+    // Edit produk spesial di sini:
+    const specialProducts = [
+      {
+        img: "assets/images/cake1.jpg",
+        title: "Kue Coklat Lapis",
+        price: "Rp 120.000"
+      },
+      {
+        img: "assets/images/cake2.jpg",
+        title: "Cheesecake Classic",
+        price: "Rp 140.000"
+      },
+      {
+        img: "assets/images/cake3.jpg",
+        title: "Fruit Tart",
+        price: "Rp 95.000"
+      },
+      {
+        img: "assets/images/cake4.jpg",
+        title: "Red Velvet Cake",
+        price: "Rp 135.000"
+      }
+      // Tambahkan produk lain di sini sesuai kebutuhan
+    ];
+
+    let specialIdx = 0;
+    const specialImg = document.getElementById('specialSliderImg');
+    const specialTitle = document.getElementById('specialSliderTitle');
+    const specialPrice = document.getElementById('specialSliderPrice');
+    const specialDots = document.getElementById('specialSliderDots');
+    const specialPrev = document.getElementById('specialPrev');
+    const specialNext = document.getElementById('specialNext');
+    let specialTimer = null;
+
+    function renderSpecialSlider() {
+      const prod = specialProducts[specialIdx];
+      specialImg.src = prod.img;
+      specialImg.alt = prod.title;
+      specialTitle.textContent = prod.title;
+      specialPrice.textContent = prod.price;
+
+      // Dots
+      specialDots.innerHTML = '';
+      specialProducts.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'special-slider-dot' + (i === specialIdx ? ' active' : '');
+        dot.addEventListener('click', () => {
+          specialIdx = i;
+          renderSpecialSlider();
+          resetSpecialTimer();
+        });
+        specialDots.appendChild(dot);
+      });
+    }
+
+    function nextSpecial() {
+      specialIdx = (specialIdx + 1) % specialProducts.length;
+      renderSpecialSlider();
+    }
+    function prevSpecial() {
+      specialIdx = (specialIdx - 1 + specialProducts.length) % specialProducts.length;
+      renderSpecialSlider();
+    }
+    function resetSpecialTimer() {
+      if (specialTimer) clearInterval(specialTimer);
+      specialTimer = setInterval(() => {
+        nextSpecial();
+      }, 3500);
+    }
+
+    specialPrev.addEventListener('click', () => {
+      prevSpecial();
+      resetSpecialTimer();
+    });
+    specialNext.addEventListener('click', () => {
+      nextSpecial();
+      resetSpecialTimer();
+    });
+
+    renderSpecialSlider();
+    resetSpecialTimer();
+
+    // Bagian testimoni diganti menjadi tentang, jadi script carousel testimoni di-nonaktifkan
+
+    // contact form (dummy)
+    // Dihilangkan/disable submit, karena tombol Kirim Pesan sekarang mengarah ke WhatsApp
+
+    // dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Bagian upload logo via file input dihilangkan sesuai permintaan
+
+    // Integrasi tombol Produk pada header ke pages2.html
+    document.getElementById('produkNavBtn').addEventListener('click', function() {
+      window.location.href = 'pages2.html';
+    });
+    
+    // Integrasi tombol Tentang pada header ke section tentang
+    document.getElementById('tentangNavBtn').addEventListener('click', function() {
+      var tentangSection = document.getElementById('tentang');
+      if (tentangSection) {
+        tentangSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+</body>
+</html>
